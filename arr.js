@@ -11,6 +11,18 @@ const arr = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
 // });
 
 //  for of loop
-for (const element of arr) {
-  console.log(element); // time complexity: O(n)  & space complexity: O(1)
+// for (const element of arr) {
+//   console.log(element); // time complexity: O(n)  & space complexity: O(1)
+// }
+
+
+//  search value from array
+let target = 8;
+
+for (let i = 0; i < arr.length; i++) {
+  if (arr[i] === target) {
+    console.log("Target  :",i);
+    break;
+     
+  }  
 }
