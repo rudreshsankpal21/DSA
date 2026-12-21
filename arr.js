@@ -30,8 +30,11 @@ const arr = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
 
 
 //  find method
-let result = arr.find(function (elements) {
-  return elements > 8  // time complexity: O(n)  & space complexity: O(1)
-})
+// let result = arr.find(function (elements) {
+//   return elements > 8  // time complexity: O(n)  & space complexity: O(1)
+// })
 
-console.log(result);
+// console.log(result);
+
+
+
