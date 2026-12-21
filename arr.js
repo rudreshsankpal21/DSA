@@ -16,16 +16,22 @@ const arr = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
 // }
 
 //  search value from array
-function search(arr, target) {
-  for (let i = 0; i < arr.length; i++) {
-    if (arr[i] === target) {
-      console.log("Target  :", i);  // time complexity: O(n)  & space complexity: O(1)
-      break;
-    }
-  }
-  console.log("Element not found");
+// function search(arr, target) {
+//   for (let i = 0; i < arr.length; i++) {
+//     if (arr[i] === target) {
+//       console.log("Target  :", i);  // time complexity: O(n)  & space complexity: O(1)
+//       break;
+//     }
+//   }
+//   console.log("Element not found");
   
-}
+// }
+// search(arr,12)
 
 
-search(arr,12)
+//  find method
+let result = arr.find(function (elements) {
+  return elements > 8
+})
+
+console.log(result);
