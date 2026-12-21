@@ -37,4 +37,15 @@ const arr = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
 // console.log(result);
 
 
+//  splice method slices the arr index
+// arr.splice(2,5)
 
+//  pop removes the last element
+// arr.pop();
+
+// shift removes the first element
+// arr.shift();
+
+//  delete method - delete arr index
+// delete arr[4];
+// console.log(arr);
