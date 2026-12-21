@@ -23,7 +23,9 @@ function search(arr, target) {
       break;
     }
   }
+  console.log("Element not found");
+  
 }
 
 
-search(arr,9)
+search(arr,12)
