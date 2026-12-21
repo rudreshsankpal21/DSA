@@ -1,5 +1,16 @@
-const arr = [1, 2, 3, 4, 5];
+const arr = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
 
-for (let i = 0; i < arr.length; i++) {
-  console.log(arr[i]); // time complexity: O(n)  & space complexity: O(1)
+//  For loop
+// for (let i = 0; i < arr.length; i++) {
+//   console.log(arr[i]); // time complexity: O(n)  & space complexity: O(1)
+// }
+
+// ForEach loop
+// arr.forEach(function (element, index, array) {
+//   console.log("Element:", element, "Index:", index, "Array:", array); // time complexity: O(n)  & space complexity: O(1)
+// });
+
+//  for of loop
+for (const element of arr) {
+  console.log(element); // time complexity: O(n)  & space complexity: O(1)
 }
