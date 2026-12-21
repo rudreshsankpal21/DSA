@@ -19,7 +19,7 @@ const arr = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
 function search(arr, target) {
   for (let i = 0; i < arr.length; i++) {
     if (arr[i] === target) {
-      console.log("Target  :", i);
+      console.log("Target  :", i);  // time complexity: O(n)  & space complexity: O(1)
       break;
     }
   }
