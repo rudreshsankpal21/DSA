@@ -24,10 +24,9 @@ const arr = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
 //     }
 //   }
 //   console.log("Element not found");
-  
+
 // }
 // search(arr,12)
-
 
 //  find method
 // let result = arr.find(function (elements) {
@@ -35,7 +34,6 @@ const arr = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
 // })
 
 // console.log(result);
-
 
 //  splice method slices the arr index
 // arr.splice(2,5)
@@ -49,3 +47,24 @@ const arr = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
 //  delete method - delete arr index
 // delete arr[4];
 // console.log(arr);
+
+// function createOddNumbersArray(n) {
+//   let res = [];
+//   for(let i = 0 ; i< n ; i++){
+//     res.push(2 * i + 1);
+// }
+// return res;
+// }
+// console.log(createOddNumbersArray(5));
+
+
+function reverseArray(arr) {
+    // return arr.slice().reverse(); // shortcut for reversing an arr element
+    let res = [];
+    for (let i = arr.length -1 ; i >= 0; i--) {
+    res.push(arr[i])        ;
+    }
+    return res;
+}
+
+console.log(reverseArray([1, 2, 3, 4, 5]));
