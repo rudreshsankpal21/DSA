@@ -57,7 +57,6 @@ const arr = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
 // }
 // console.log(createOddNumbersArray(5));
 
-
 // function reverseArray(arr) {
 //     // return arr.slice().reverse(); // shortcut for reversing an arr element
 //     let res = [];
@@ -68,3 +67,10 @@ const arr = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
 // }
 
 // console.log(reverseArray([1, 2, 3, 4, 5]));
+
+function modifyArray(arr, index, value) {
+   arr.splice(index, 0, value);
+   return arr
+}
+
+console.log(modifyArray([1, 2, 3], 5, 55));
