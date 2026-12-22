@@ -68,9 +68,9 @@ const arr = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
 
 // console.log(reverseArray([1, 2, 3, 4, 5]));
 
-function modifyArray(arr, index, value) {
-   arr.splice(index, 0, value);
-   return arr
-}
+// function modifyArray(arr, index, value) {
+//    arr.splice(index, 0, value);
+//    return arr
+// }
 
-console.log(modifyArray([1, 2, 3], 5, 55));
+// console.log(modifyArray([1, 2, 3], 5, 55));
