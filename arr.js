@@ -93,3 +93,14 @@ const arr = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
 // }
 
 // console.log(sumArray([1, 2, 3, 4]));
+
+// function twoSum(nums, target) {
+//   const map = {};
+//   for (let i = 0; i < nums.length; i++) {
+//     const need = target - nums[i];
+//     if (need in map) return [map[need], i];
+//     map[nums[i]] = i;
+//   }
+// }
+
+// console.log(twoSum([1, 2, 3, 4, 5, 6], 3));
