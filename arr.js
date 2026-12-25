@@ -104,3 +104,14 @@ const arr = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
 // }
 
 // console.log(twoSum([1, 2, 3, 4, 5, 6], 3));
+
+function rotate(nums, k) {
+    const n = nums.length;
+    const copy = nums.slice();
+
+    for (let i = 0; i < n; i++) {
+        nums[(i + k) % n] = copy[i];
+    }
+}
+
+console.log(rotate([1,2,3,4,5,6,7], 3));
