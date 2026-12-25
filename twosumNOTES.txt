@@ -1,0 +1,58 @@
+QST => 
+LeetCode 1 - Two Sum
+Given an array of integers nums and an integer target, return indices of the two numbers such that they add up to target.
+You may assume that each input would have exactly one solution, and you may not use the same element twice.
+You can return the answer in any order.
+Example 1:
+Input: nums = [2,7,11,15], target = 9
+Output: [0,1]
+Explanation: Because nums[0] + nums[1] == 9, we return [0, 1].
+Example 2:
+Input: nums = [3,2,4], target = 6
+Output: [1,2]
+
+SOLN => 
+function twoSum(nums, target) {
+    const map = {};
+    for (let i = 0; i < nums.length; i++) {
+        const need = target - nums[i];
+        if (need in map) return [map[need], i];
+        map[nums[i]] = i;
+    }
+}
+
+This function solves the classic **Two Sum** problem in a single pass: given an array `nums` and a `target` sum, it returns the indices of two elements that add up to `target`. Instead of checking every pair with nested loops, it stores previously seen numbers and their indices in a lookup object (`map`).
+
+## Line-by-line breakdown
+
+* `function twoSum(nums, target) {`
+Declares a function taking `nums` (array of numbers) and `target` (desired sum).
+* `const map = {};`
+Creates an empty plain object used as a hash map to record `value -> index` for elements already visited.
+* `for (let i = 0; i < nums.length; i++) {`
+Starts a single loop from index `0` to `nums.length - 1`.
+* `const need = target - nums[i];`
+Computes the complement required to reach `target` when paired with `nums[i]`.
+* `if (need in map) return [map[need], i];`
+Checks whether `need` already exists as a key in `map`. If so, returns `[earlierIndex, currentIndex]` immediately.
+* `map[nums[i]] = i;`
+If no match was found yet, records the current value and its index so future iterations can pair with it.
+* `}` (inside loop) and `}` (end of function)
+Close the `for` loop and `twoSum` function. If no pair sums to `target`, execution falls off the end and implicitly returns `undefined`.
+
+## Dry run
+
+Example: `nums = [2, 7, 11, 15]`, `target = 9`.
+
+| Step (`i`) | `nums[i]` | `need` (`9 - nums[i]`) | `map` before check | Match? | `map` after step |
+| --- | --- | --- | --- | --- | --- |
+| `0` | `2` | `7` | `{}` | No | `{ 2: 0 }` |
+| `1` | `7` | `2` | `{ 2: 0 }` | Yes (`map[2] === 0`) | Returns `[0, 1]` |
+
+## Complexity and edge cases
+
+* **Time complexity:** $O(n)$ — each element is visited once, and object property lookup/insertion is amortized $O(1)$.
+* **Space complexity:** $O(n)$ — in the worst case, `map` stores nearly all elements of `nums`.
+* **Same-index safety:** Checking `need in map` *before* writing `map[nums[i]] = i` prevents pairing an element with itself (for example, `target = 4` with `nums = [2, 9]`).
+* **Duplicate values:** If `nums = [3, 3]` and `target = 6`, at `i = 0` `map` becomes `{ 3: 0 }`; at `i = 1`, `need` is `3`, which matches `map[3]` (`0`), returning `[0, 1]`.
+* **Prototype-key gotcha:** Using `in` on `{}` checks inherited `Object.prototype` keys too (e.g., `toString`, `valueOf`, `constructor`). In practice, numeric array values rarely collide with those names, though `new Map()` with `.has()` / `.get()` avoids prototype collisions and handles non-string keys cleanly.
